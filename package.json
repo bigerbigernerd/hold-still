@@ -1,0 +1,24 @@
+{
+  "name": "hold-still",
+  "version": "0.1.0",
+  "description": "A desk rehearsal of the breath-hold part of an MRI. Your own chest movement, read by the SmartSpectra SDK, moves the picture while it is being scanned.",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "author": "the author",
+  "license": "MIT",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "electron .",
+    "web": "node tools/serve.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "analyse": "node tools/analyse.mjs",
+    "check-sdk": "node tools/check-sdk.mjs"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

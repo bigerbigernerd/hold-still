@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eceae5">
+  <meta name="description" content="A desk rehearsal of the breath-hold part of an MRI.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Hold Still</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="start">
+  <header class="bar">
+    <p class="brand">Hold Still</p>
+    <p class="source" id="source"><span class="lamp" aria-hidden="true"></span><span id="source-text"></span></p>
+    <div class="tools">
+      <button type="button" class="quiet" id="sound" aria-pressed="true">Sound on</button>
+      <button type="button" class="quiet" id="explain-open">How this works</button>
+      <button type="button" class="quiet" id="leave" hidden>Leave</button>
+    </div>
+  </header>
+
+  <main id="room">
+    <!-- The wall: always in the same place, on every screen. -->
+    <div class="opening" id="opening">
+      <div class="wall" aria-hidden="true"></div>
+      <div class="film"><canvas id="film" width="256" height="256" role="img" aria-label="The scanner opening"></canvas><canvas id="camera-picture" width="320" height="180" role="img" aria-label="Camera preview" hidden></canvas></div>
+      <canvas class="ring" id="ring" width="1200" height="1200" aria-hidden="true"></canvas>
+      <p class="halves" data-panel="start" aria-hidden="true"><span>Breathing</span><span id="caption-still">Holding still</span></p>
+      <p class="engraved" id="engraved" aria-hidden="true"></p>
+    </div>
+
+    <svg class="booth" id="booth" viewBox="0 0 380 100" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="g-room" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f9ba0"/><stop offset=".5" stop-color="#76838a"/><stop offset="1" stop-color="#59656b"/></linearGradient>
+        <radialGradient id="g-screen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9f1f2" stop-opacity=".85"/><stop offset="1" stop-color="#e9f1f2" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="g-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.7"/></filter>
+        <clipPath id="g-pane"><rect x="4" y="4" width="372" height="92" rx="4"/></clipPath>
+      </defs>
+      <rect width="380" height="100" rx="7" fill="#cbc8c0"/>
+      <g clip-path="url(#g-pane)">
+        <rect width="380" height="100" fill="url(#g-room)"/>
+        <ellipse cx="200" cy="66" rx="120" ry="70" fill="url(#g-screen)"/>
+        <g filter="url(#g-soft)" fill="#2c353a">
+          <!-- a person at a desk, seen against the light of a screen -->
+          <path d="M236 102c1-25 13-36 34-39l3-11h19l3 11c21 3 34 14 36 39z"/>
+          <path d="M263 41c-2-15 6-24 19-24s21 9 19 25c-1 13-8 22-18 22-9 0-16-6-18-14l-5-2z"/>
+          <path d="M283 14c-14 0-22 9-22 23" fill="none" stroke="#dfe5e7" stroke-width="2.4"/>
+          <path d="M262 36c-3 11 0 18-9 20" fill="none" stroke="#dfe5e7" stroke-width="1.8"/>
+          <path d="M150 88l10-39h58l-7 39z"/><path d="M120 86h140v20H120z"/>
+        </g>
+        <path d="M40 -10h54L24 110h-54zM112 -10h13L55 110H42z" fill="url(#g-sheen)"/>
+      </g>
+      <g id="voice-lamp" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 82v-6"/><path d="M27 85v-12"/><path d="M34 82v-6"/></g>
+    </svg>
+
+    <!-- 1. Start -->
+    <section class="words" data-panel="start">
+      <h1 tabindex="-1">Practise holding still for a scan.</h1>
+      <p class="lead">During some MRI scans you are asked to hold your breath for a few seconds. Here you can rehearse that part at your desk: a voice tells you when, the scanner knocks, and your breathing changes the picture.</p>
+      <p class="lead minor">For anyone who is nervous about a body scan.</p>
+      <div class="actions stack">
+        <button type="button" class="main" id="choose-replay">Try it without a camera</button>
+        <button type="button" class="main" id="choose-camera" aria-describedby="camera-note">Use my camera</button>
+        <p class="note" id="camera-note"></p>
+      </div>
+      <div class="care">
+        <p data-word="notMedical"></p>
+        <p data-word="doNotUse"></p>
+        <p data-word="breatheAnytime"></p>
+      </div>
+    </section>
+    <fieldset class="fruit" id="fruit" data-panel="start">
+      <legend>Fruit to scan</legend>
+      <div id="fruit-list"></div>
+    </fieldset>
+
+    <!-- 1b. Who breathes, simulated only -->
+    <section class="words" data-panel="who">
+      <h1 tabindex="-1">Who should breathe?</h1>
+      <p class="lead">Nobody is filmed. The app makes up the breathing, and everything after that works as it does with the camera.</p>
+      <div class="people" id="people"></div>
+      <div class="actions"><button type="button" class="quiet back" data-back>Back</button></div>
+    </section>
+
+    <!-- 2. Consent, camera only -->
+    <section class="consent" data-panel="consent">
+      <div class="consent-text">
+        <h1 tabindex="-1">Before the camera turns on</h1>
+        <dl id="consent-items"></dl>
+      </div>
+      <div class="consent-side">
+        <div class="key" id="key-box">
+          <label for="key">Presage API key</label>
+          <div class="field"><input type="password" id="key" autocomplete="off" spellcheck="false" aria-describedby="key-state"><button type="button" class="plain" id="save-key">Use key</button></div>
+          <p class="note" id="key-state" role="status"></p>
+        </div>
+        <details id="camera-options">
+          <summary>Camera options</summary>
+          <label class="which">Camera <select id="camera"><option value="">Default camera</option></select></label>
+          <label class="tick"><input type="checkbox" id="preview"><span>Show a small camera picture while the app finds my chest</span></label>
+          <label class="tick"><input type="checkbox" id="add-rate"><span>Also ask for the breathing rate. Try this only if no chest signal arrives. It changes what leaves this computer.</span></label>
+        </details>
+        <label class="tick agree"><input type="checkbox" id="agree"><span>I have read this and I agree to be filmed by my camera.</span></label>
+        <div class="actions stack">
+          <button type="button" class="main" id="accept" disabled>Turn the camera on</button>
+          <button type="button" class="quiet back" data-back>Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Positioning -->
+    <section class="words staged" data-panel="positioning">
+      <p class="line" data-line></p>
+      <p class="hint" id="position-hint" role="status"></p>
+      <div class="learn">
+        <div class="track"><div class="fill" id="learn-fill"></div></div>
+        <p id="learn-text"></p>
+      </div>
+      <p class="note" id="learn-wait"></p>
+      <p class="note way-on" hidden>This is taking long. You can go on in one of these ways, or keep waiting.</p>
+      <div class="actions">
+        <button type="button" class="plain" id="skip" hidden>Use this measurement anyway</button>
+        <button type="button" class="plain way-on" id="position-again" hidden>Measure again</button>
+        <button type="button" class="quiet way-on" id="position-replay" hidden>Use simulated breathing</button>
+      </div>
+    </section>
+
+    <!-- 4a. Ready -->
+    <section class="words staged" data-panel="ready">
+      <p class="line" data-line></p>
+      <p class="hint" id="ready-hint"></p>
+      <div class="actions">
+        <button type="button" class="main" id="begin" data-focus>Start the scan</button>
+        <button type="button" class="quiet" id="reposition-ready" hidden>Measure my breathing again</button>
+      </div>
+      <p class="note before"><span data-word="doNotUse"></span> <span data-word="stopIfUnwell"></span></p>
+    </section>
+    <aside class="choices" data-panel="ready">
+      <fieldset class="pick" id="who-now"><legend>Who breathes this time</legend><div id="who-now-list"></div></fieldset>
+      <fieldset class="pick"><legend>Length of the hold</legend><div id="hold-list"></div></fieldset>
+      <fieldset class="pick"><legend>Knocking</legend><div>
+        <label><input type="radio" name="knock" value="normal" checked><span>Normal</span></label>
+        <label><input type="radio" name="knock" value="soft"><span>Softer</span></label></div></fieldset>
+    </aside>
+
+    <!-- 4b. The scan -->
+    <section class="words staged run" data-panel="run">
+      <p class="line" data-line></p>
+      <p class="count"><b id="count"></b><span id="count-text"></span></p>
+      <p class="anytime" data-word="breatheAnytime"></p>
+      <div class="actions">
+        <button type="button" class="main breathe" id="breathe" hidden>Breathe in <kbd>Space</kbd></button>
+        <button type="button" class="main stop" id="stop" data-focus>Stop <kbd>Esc</kbd></button>
+      </div>
+    </section>
+    <aside class="raw" id="raw" data-panel="run">
+      <figure><canvas id="still" width="256" height="256" role="img" aria-label="The picture the same lines give when the chest does not move"></canvas><figcaption>Same lines, chest still</figcaption></figure>
+      <figure class="lines"><canvas id="kspace" width="256" height="256" role="img" aria-label="The lines recorded so far, each in its place"></canvas><figcaption>The lines so far</figcaption></figure>
+    </aside>
+
+    <!-- 5a. First result -->
+    <section class="words result" data-panel="result">
+      <p class="released" id="released">You can breathe normally.</p>
+      <h1 tabindex="-1" id="result-headline"></h1>
+      <p class="lead" id="result-detail"></p>
+      <div class="counted">
+        <p class="tally"><b id="result-count"></b> <span id="result-count-text"></span></p>
+        <p class="note" data-word="cleanLines"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="main" id="next">Try a second time</button>
+        <button type="button" class="plain" id="redo" hidden>Repeat the first try</button>
+        <button type="button" class="quiet" id="reposition">Measure my breathing again</button>
+      </div>
+    </section>
+    <figure class="sheet one" data-panel="result"><canvas id="picture-one" width="256" height="256" role="img"></canvas></figure>
+
+    <!-- 5b. Both -->
+    <section class="words result" data-panel="compare">
+      <p class="released" id="released-two">You can breathe normally.</p>
+      <h1 tabindex="-1">Your two pictures</h1>
+      <p class="lead" id="compare-text"></p>
+      <p class="note" id="compare-missing" data-word="noReading" hidden></p>
+      <div class="actions"><button type="button" class="main" id="finish">Finish</button></div>
+    </section>
+    <div class="pair" data-panel="compare" id="pair"></div>
+
+    <!-- 6. End -->
+    <section class="words result" data-panel="end">
+      <h1 tabindex="-1">Keep the two pictures?</h1>
+      <p class="lead" id="end-text"></p>
+      <div class="actions stack">
+        <button type="button" class="main" id="save">Save the two pictures</button>
+        <button type="button" class="plain" id="again">Start over</button>
+        <button type="button" class="quiet back" id="back-to-pair">Back to the pictures</button>
+      </div>
+      <p class="note" id="save-state" role="status"></p>
+      <div class="care"><p data-word="notMedical"></p></div>
+    </section>
+    <figure class="print" data-panel="end"><canvas id="print" width="1600" height="1180" role="img" aria-label="The picture that will be saved: both tries side by side with their chest traces"></canvas></figure>
+
+    <!-- A problem with the camera or the key -->
+    <section class="words problem" data-panel="problem" role="alert">
+      <p class="released" id="problem-release" hidden>You can breathe normally. The scan has stopped.</p>
+      <h1 tabindex="-1">The camera is off.</h1>
+      <p class="lead" id="problem-text"></p>
+      <div id="problem-key"></div>
+      <div class="actions stack">
+        <button type="button" class="main" id="retry">Try again</button>
+        <button type="button" class="plain" id="ask-rate" hidden>Start over and open Camera options</button>
+        <button type="button" class="plain" id="to-replay">Use simulated breathing instead</button>
+      </div>
+    </section>
+
+    <!-- The film along the bottom: chest trace above, recorded lines below, one time axis. -->
+    <div class="strip" id="strip-box">
+      <div class="strip-words"><p class="state" id="chest-state"></p><p class="small" id="chest-note"></p></div>
+      <canvas id="strip" role="img" aria-label="Chest movement"></canvas>
+    </div>
+
+    <p class="foot" data-word="model"></p>
+  </main>
+
+  <p class="unseen" id="announce" role="status"></p>
+
+  <dialog id="explain" aria-labelledby="explain-title">
+    <div class="explain-grid">
+      <div class="explain-words">
+        <h2 id="explain-title" tabindex="-1" autofocus>How this works</h2>
+        <p>A scanner does not take a photograph. It records signals from the body, one line at a time, for many seconds. Each line holds a little of the whole picture: some lines carry the broad shapes, others the fine edges. When all lines are in, a computer adds them up.</p>
+        <p>That sum only works if nothing moved. Breathing lifts the chest, so lines taken during a breath describe a body in another place. They do not fit the rest, and faint copies appear above and below. These are called ghosts.</p>
+        <p data-word="copies"></p>
+        <p>A line counts as clean if the chest was less than half a pixel, about 0.7 mm in this model, from where it had just been.</p>
+        <p>Here the fruit is a drawing and the lines are calculated. Only the movement comes from the chest. Real scanners are more complicated and can correct for some movement.</p>
+        <form method="dialog"><button class="main">Close</button></form>
+      </div>
+      <div class="explain-try">
+        <canvas id="explain-picture" width="256" height="256" role="img"></canvas>
+        <label for="explain-move">Breathe during the scan: <output id="explain-value" for="explain-move"></output></label>
+        <input type="range" id="explain-move" min="0" max="10" step="1" value="4">
+        <p class="ends" aria-hidden="true"><span>Chest still</span><span>Normal breaths</span></p>
+      </div>
+    </div>
+  </dialog>
+
+  <section id="engineer" class="engineer" aria-label="Engineer view" hidden>
+    <pre></pre>
+    <canvas role="img" aria-label="Smoothed trace and its reference, last ten seconds"></canvas>
+    <button type="button" class="plain" id="save-trace">Save the trace numbers to a file</button>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

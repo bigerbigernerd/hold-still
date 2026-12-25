@@ -1,0 +1,417 @@
+{
+  "voice": "Kokoro-82M v1.0, voice af_heart (Apache-2.0)",
+  "sampleRate": 48000,
+  "loudnessLufs": -18.0,
+  "lines": [
+    {
+      "id": "welcome",
+      "text": "Hello, and welcome. This is a rehearsal of one part of a body scan: holding your breath. Breathe whenever you need to.",
+      "file": "welcome.ogg",
+      "durationMs": 10360,
+      "gapAfterMs": 800,
+      "use": "start",
+      "parts": [
+        {
+          "text": "Hello, and welcome.",
+          "startMs": 40,
+          "endMs": 1985
+        },
+        {
+          "text": "This is a rehearsal of one part of a body scan: holding your breath.",
+          "startMs": 2435,
+          "endMs": 7625
+        },
+        {
+          "text": "Breathe whenever you need to.",
+          "startMs": 8175,
+          "endMs": 10240
+        }
+      ]
+    },
+    {
+      "id": "breathe_normal_intro",
+      "text": "I am going to ask you to breathe normally for a moment.",
+      "file": "breathe_normal_intro.ogg",
+      "durationMs": 3950,
+      "gapAfterMs": 600,
+      "use": "positioning",
+      "parts": [
+        {
+          "text": "I am going to ask you to breathe normally for a moment.",
+          "startMs": 40,
+          "endMs": 3830
+        }
+      ]
+    },
+    {
+      "id": "knocking",
+      "text": "You will hear loud knocking. That is only the scanner.",
+      "file": "knocking.ogg",
+      "durationMs": 4640,
+      "gapAfterMs": 700,
+      "use": "before the scan",
+      "parts": [
+        {
+          "text": "You will hear loud knocking.",
+          "startMs": 40,
+          "endMs": 2260
+        },
+        {
+          "text": "That is only the scanner.",
+          "startMs": 2610,
+          "endMs": 4520
+        }
+      ]
+    },
+    {
+      "id": "breathe_in",
+      "text": "Breathe in.",
+      "file": "breathe_in.ogg",
+      "durationMs": 1020,
+      "gapAfterMs": 2500,
+      "use": "count",
+      "parts": [
+        {
+          "text": "Breathe in.",
+          "startMs": 40,
+          "endMs": 900
+        }
+      ]
+    },
+    {
+      "id": "breathe_out",
+      "text": "Breathe out.",
+      "file": "breathe_out.ogg",
+      "durationMs": 1090,
+      "gapAfterMs": 2700,
+      "use": "count",
+      "parts": [
+        {
+          "text": "Breathe out.",
+          "startMs": 40,
+          "endMs": 970
+        }
+      ]
+    },
+    {
+      "id": "breathe_in_hold",
+      "text": "Breathe in again. And hold.",
+      "file": "breathe_in_hold.ogg",
+      "durationMs": 4095,
+      "gapAfterMs": 0,
+      "use": "count",
+      "parts": [
+        {
+          "text": "Breathe in again.",
+          "startMs": 40,
+          "endMs": 1230
+        },
+        {
+          "text": "And hold.",
+          "startMs": 3130,
+          "endMs": 3975
+        }
+      ]
+    },
+    {
+      "id": "keep_holding",
+      "text": "Keep holding. You are doing fine.",
+      "file": "keep_holding.ogg",
+      "durationMs": 2955,
+      "gapAfterMs": 0,
+      "use": "optional, during the scan",
+      "parts": [
+        {
+          "text": "Keep holding.",
+          "startMs": 40,
+          "endMs": 1035
+        },
+        {
+          "text": "You are doing fine.",
+          "startMs": 1385,
+          "endMs": 2835
+        }
+      ]
+    },
+    {
+      "id": "breathe_normally",
+      "text": "Breathe normally.",
+      "file": "breathe_normally.ogg",
+      "durationMs": 1245,
+      "gapAfterMs": 1200,
+      "use": "after the scan",
+      "parts": [
+        {
+          "text": "Breathe normally.",
+          "startMs": 40,
+          "endMs": 1125
+        }
+      ]
+    },
+    {
+      "id": "once_more",
+      "text": "Let us try that once more.",
+      "file": "once_more.ogg",
+      "durationMs": 2170,
+      "gapAfterMs": 800,
+      "use": "second try",
+      "parts": [
+        {
+          "text": "Let us try that once more.",
+          "startMs": 40,
+          "endMs": 2050
+        }
+      ]
+    },
+    {
+      "id": "the_end",
+      "text": "That is the end. Thank you.",
+      "file": "the_end.ogg",
+      "durationMs": 2980,
+      "gapAfterMs": 0,
+      "use": "end",
+      "parts": [
+        {
+          "text": "That is the end.",
+          "startMs": 40,
+          "endMs": 1470
+        },
+        {
+          "text": "Thank you.",
+          "startMs": 1820,
+          "endMs": 2860
+        }
+      ]
+    },
+    {
+      "id": "comment_look",
+      "text": "Here is your picture. Take a look.",
+      "file": "comment_look.ogg",
+      "durationMs": 3305,
+      "gapAfterMs": 0,
+      "use": "comment",
+      "parts": [
+        {
+          "text": "Here is your picture.",
+          "startMs": 40,
+          "endMs": 1675
+        },
+        {
+          "text": "Take a look.",
+          "startMs": 2025,
+          "endMs": 3185
+        }
+      ]
+    },
+    {
+      "id": "comment_moved",
+      "text": "Where your chest moved, the picture shows it.",
+      "file": "comment_moved.ogg",
+      "durationMs": 3365,
+      "gapAfterMs": 0,
+      "use": "comment",
+      "parts": [
+        {
+          "text": "Where your chest moved, the picture shows it.",
+          "startMs": 40,
+          "endMs": 3245
+        }
+      ]
+    },
+    {
+      "id": "comment_practice",
+      "text": "There is no pass or fail here. This is just practice.",
+      "file": "comment_practice.ogg",
+      "durationMs": 4910,
+      "gapAfterMs": 0,
+      "use": "comment",
+      "parts": [
+        {
+          "text": "There is no pass or fail here.",
+          "startMs": 40,
+          "endMs": 2630
+        },
+        {
+          "text": "This is just practice.",
+          "startMs": 2980,
+          "endMs": 4790
+        }
+      ]
+    },
+    {
+      "id": "comment_compare",
+      "text": "Here are your two pictures, side by side.",
+      "file": "comment_compare.ogg",
+      "durationMs": 3450,
+      "gapAfterMs": 0,
+      "use": "comment, after the second try",
+      "parts": [
+        {
+          "text": "Here are your two pictures, side by side.",
+          "startMs": 40,
+          "endMs": 3330
+        }
+      ]
+    },
+    {
+      "id": "no_chest",
+      "text": "I cannot see your chest.",
+      "file": "no_chest.ogg",
+      "durationMs": 2155,
+      "gapAfterMs": 0,
+      "use": "camera hint",
+      "parts": [
+        {
+          "text": "I cannot see your chest.",
+          "startMs": 40,
+          "endMs": 2035
+        }
+      ]
+    },
+    {
+      "id": "sit_back",
+      "text": "Please sit back a little.",
+      "file": "sit_back.ogg",
+      "durationMs": 1825,
+      "gapAfterMs": 0,
+      "use": "camera hint",
+      "parts": [
+        {
+          "text": "Please sit back a little.",
+          "startMs": 40,
+          "endMs": 1705
+        }
+      ]
+    },
+    {
+      "id": "low_light",
+      "text": "There is not enough light.",
+      "file": "low_light.ogg",
+      "durationMs": 1915,
+      "gapAfterMs": 0,
+      "use": "camera hint",
+      "parts": [
+        {
+          "text": "There is not enough light.",
+          "startMs": 40,
+          "endMs": 1795
+        }
+      ]
+    },
+    {
+      "id": "no_talking",
+      "text": "Please try not to talk for now.",
+      "file": "no_talking.ogg",
+      "durationMs": 2615,
+      "gapAfterMs": 0,
+      "use": "camera hint",
+      "parts": [
+        {
+          "text": "Please try not to talk for now.",
+          "startMs": 40,
+          "endMs": 2495
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "text": "Sit back and breathe normally. I am finding your chest.",
+      "file": "position.ogg",
+      "durationMs": 4345,
+      "gapAfterMs": 600,
+      "use": "positioning, session wording",
+      "parts": [
+        {
+          "text": "Sit back and breathe normally.",
+          "startMs": 40,
+          "endMs": 2230
+        },
+        {
+          "text": "I am finding your chest.",
+          "startMs": 2580,
+          "endMs": 4225
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "text": "Good. We can start when you are ready.",
+      "file": "ready.ogg",
+      "durationMs": 3615,
+      "gapAfterMs": 0,
+      "use": "ready, session wording",
+      "parts": [
+        {
+          "text": "Good.",
+          "startMs": 40,
+          "endMs": 975
+        },
+        {
+          "text": "We can start when you are ready.",
+          "startMs": 1275,
+          "endMs": 3495
+        }
+      ]
+    },
+    {
+      "id": "take_breath_in",
+      "text": "Take a breath in.",
+      "file": "take_breath_in.ogg",
+      "durationMs": 1500,
+      "gapAfterMs": 2300,
+      "use": "count, session wording",
+      "parts": [
+        {
+          "text": "Take a breath in.",
+          "startMs": 40,
+          "endMs": 1380
+        }
+      ]
+    },
+    {
+      "id": "and_breathe_out",
+      "text": "And breathe out.",
+      "file": "and_breathe_out.ogg",
+      "durationMs": 1305,
+      "gapAfterMs": 2300,
+      "use": "count, session wording",
+      "parts": [
+        {
+          "text": "And breathe out.",
+          "startMs": 40,
+          "endMs": 1185
+        }
+      ]
+    },
+    {
+      "id": "hold_now",
+      "text": "Now hold your breath and keep still.",
+      "file": "hold_now.ogg",
+      "durationMs": 2730,
+      "gapAfterMs": 0,
+      "use": "count, session wording",
+      "parts": [
+        {
+          "text": "Now hold your breath and keep still.",
+          "startMs": 40,
+          "endMs": 2610
+        }
+      ]
+    },
+    {
+      "id": "relax",
+      "text": "You can breathe normally.",
+      "file": "relax.ogg",
+      "durationMs": 1755,
+      "gapAfterMs": 1200,
+      "use": "after the scan, session wording",
+      "parts": [
+        {
+          "text": "You can breathe normally.",
+          "startMs": 40,
+          "endMs": 1635
+        }
+      ]
+    }
+  ]
+}
